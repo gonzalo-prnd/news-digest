@@ -9229,7 +9229,7 @@
     return '<ul class="items">' + list.map((item) => {
       const meta = [item.community, item.stat, item.note].filter(Boolean).map(escapeHtml).join(' · ');
       return `<li>
-        <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a>
+        <a href="${escapeHtml(/^https?:\/\//i.test(item.url || '') ? item.url : '#')}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a>
         ${meta ? `<span class="item-meta">${meta}</span>` : ''}
       </li>`;
     }).join('') + '</ul>';
